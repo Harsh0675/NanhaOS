@@ -37,23 +37,27 @@ the letters; the number pad is not supported. The keyboard layout is US.
 Click inside the window to type. `Ctrl+Alt+G` frees the mouse. Close the
 window to stop.
 
-### Linux and macOS (not tested)
-With `zig` and `qemu-system-i386` installed, these should work:
+## Run it (macOS and Linux)
+1. Install QEMU and [Zig](https://ziglang.org/download/):
+   - macOS: `brew install qemu zig`
+   - Ubuntu/Debian: `sudo apt install qemu-system-x86`, then install Zig
+2. Download this project.
+3. In a terminal, inside the project folder:
 
-    zig cc -target x86-freestanding-none -mcpu=i686 -O2 -g0 -ffreestanding -nostdlib -static -fno-pie -fno-stack-protector -fno-sanitize=undefined -Wl,-T,linker.ld -o nanhaos.elf boot.S kernel.c screen.c keyboard.c shell.c calc.c
-    qemu-system-i386 -kernel nanhaos.elf -rtc base=localtime
+       sh start.sh
 
-## Make a Windows package
+## Make a ready-to-run package
     powershell -ExecutionPolicy Bypass -File package.ps1
 
-This creates `dist\NanhaOS-1.0-windows.zip`. People who unzip it only need QEMU,
-then double-click `Start NanhaOS.cmd`.
+This creates `dist/NanhaOS-1.0.zip` for Windows, macOS and Linux. People who
+unzip it need only QEMU. `READ ME FIRST.txt` inside tells them what to do.
 
 ## After you change the code
     powershell -ExecutionPolicy Bypass -File build.ps1
     powershell -ExecutionPolicy Bypass -File test.ps1
 
 `test.ps1` boots NanhaOS invisibly, types commands and checks the output.
+On macOS and Linux run `pwsh test.ps1` (needs PowerShell).
 
 ## What happens when it starts
 1. QEMU loads `nanhaos.elf` into memory and jumps to `_start`.
