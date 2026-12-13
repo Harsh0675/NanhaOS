@@ -69,6 +69,7 @@ $sums = [ordered]@{
     'calc two'            = 'Usage: calc 2 + 3 * 4'
 }
 $sums.Keys | ForEach-Object { Send-Line $_ }
+Send-Line '  echo spaced'
 Send-Line 'clear'
 Send-Line 'echo after clear'
 Send-Line 'reboot'
@@ -76,7 +77,7 @@ Start-Sleep -Seconds 3
 $vm.StandardInput.WriteLine('quit')
 if (-not $vm.WaitForExit(5000)) { $vm.Kill() }
 
-$log = (Get-Content serial.log -Raw) -replace "`r", ''
+$log = "$(Get-Content serial.log -Raw)" -replace "`r", ''   # always a string, even if empty
 $failed = 0
 function Check($name, $ok) {
     if ($ok) { Write-Host "PASS  $name" }
@@ -95,6 +96,7 @@ Check 'backspace keeps prompt'  ($log -match "\n> echo prompt-ok\nprompt-ok\n")
 Check 'backspace edits a line'  ($log -match "\nfixed\n")
 Check 'long line cut to 127'    ($log -match "\n> echo a{122}\na{122}\n> ")
 Check 'still works after scroll' ((Count 'Commands:') -eq 31)
+Check 'spaces before command'   ($log -match "\nspaced\n")
 Check 'clear then echo'         ($log -match "\nafter clear\n")
 Check 'reboot'                  ((Count 'Welcome to NanhaOS') -eq 2)
 foreach ($s in $sums.GetEnumerator()) {

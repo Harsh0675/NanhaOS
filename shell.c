@@ -130,6 +130,8 @@ static void cmd_reboot(void)
 
 static void run_command(char *line)
 {
+    while (*line == ' ') line++;      /* ignore spaces before the command */
+
     /* Split the line into the command word and the rest. */
     char *rest = line;
     while (*rest && *rest != ' ') rest++;
