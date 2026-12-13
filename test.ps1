@@ -1,6 +1,7 @@
 # test.ps1 - boot NanhaOS in an invisible QEMU, type commands, check the output.
 $ErrorActionPreference = 'Stop'
 Set-Location $PSScriptRoot
+& .\build.ps1        # always test the current code
 
 $qemu = 'C:\Program Files\qemu\qemu-system-i386.exe'
 if (-not (Test-Path $qemu)) { $qemu = 'qemu-system-i386' }
