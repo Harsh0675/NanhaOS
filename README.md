@@ -43,6 +43,12 @@ With `zig` and `qemu-system-i386` installed, these should work:
     zig cc -target x86-freestanding-none -mcpu=i686 -O2 -g0 -ffreestanding -nostdlib -static -fno-pie -fno-stack-protector -fno-sanitize=undefined -Wl,-T,linker.ld -o nanhaos.elf boot.S kernel.c screen.c keyboard.c shell.c calc.c
     qemu-system-i386 -kernel nanhaos.elf -rtc base=localtime
 
+## Make a Windows package
+    powershell -ExecutionPolicy Bypass -File package.ps1
+
+This creates `dist\NanhaOS-1.0-windows.zip`. People who unzip it only need QEMU,
+then double-click `Start NanhaOS.cmd`.
+
 ## After you change the code
     powershell -ExecutionPolicy Bypass -File build.ps1
     powershell -ExecutionPolicy Bypass -File test.ps1
